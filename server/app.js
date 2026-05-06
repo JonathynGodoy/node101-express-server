@@ -1,30 +1,22 @@
-// import files and packages up here
-const topSpotsData = require('../server/data.json');
-//const jsonData = require('./data.json');
-const express= require('express');
+const express = require('express');
 const morgan = require('morgan');
-const { expect } = require('chai');
+const data = require('./data.json');
 
-// create your express server below
-var app = express();
+const app = express();
+const PORT = 3000;
 
-// add your routes and middleware below
-const router = express.Router();
 app.use(morgan('dev'));
 
-app.use('/',router);
+app.use(express.static(__dirname + '/public'));
 
-router
- .route('/')
- .all(function(req,res,next){
-    res.status(200).send('New Express server');
- })
+app.get('/data', (req, res) => {
+  res.json(data);
+});
 
- router
-    .route('/data')
-    .get(function(req,res,next){
-        res.json(topSpotsData)
-    })
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Server is listening on port ${PORT}`);
+  });
+}
 
-// finally export the express application
 module.exports = app;
